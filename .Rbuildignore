@@ -1,0 +1,8 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^README\.md$
+^CITATION\.cff$
+^\.zenodo\.json$
+^\.gitignore$
+^\.github$
+^cran-comments\.md$
