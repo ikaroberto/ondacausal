@@ -1,0 +1,20 @@
+{
+  "title": "ondacausal: Causal Wave Event Studies with Spatial Spillovers",
+  "description": "R package that estimates the Causal Wave model (OC-SAR), a dynamic space-time spatial Durbin panel whose impulse response is the event study, with direct effects and spillovers identified under spatially filtered parallel trends.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Oliveira, Ikaro Roberto Machado de",
+      "affiliation": "Federal University of Espírito Santo (UFES)"
+    }
+  ],
+  "keywords": ["spatial econometrics", "difference-in-differences", "event study", "spillovers", "R"],
+  "related_identifiers": [
+    {
+      "identifier": "10.2139/ssrn.7738059",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}
