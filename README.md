@@ -1,5 +1,7 @@
 # ondacausal
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24753907.svg)](https://doi.org/10.5281/zenodo.24753907)
+
 Causal Wave (OC-SAR) event studies under spatially filtered parallel trends (SFPT).
 
 The OC-SAR is a dynamic space-time spatial Durbin panel whose impulse response is the event study:
@@ -24,6 +26,8 @@ install.packages("ondacausal_0.3.1.tar.gz", repos = NULL, type = "source")
 If you use the package, please cite:
 
 Oliveira, I. R. M. de (2026). The Causal Wave Model: Event Studies under Spatially Filtered Parallel Trends. SSRN working paper, Abstract ID 7738059. <https://doi.org/10.2139/ssrn.7738059>
+
+Software: Oliveira, I. R. M. de (2026). ondacausal: Causal Wave Event Studies with Spatial Spillovers. R package version 0.3.1. Zenodo. <https://doi.org/10.5281/zenodo.24753907>
 
 In R: `citation("ondacausal")`.
 
