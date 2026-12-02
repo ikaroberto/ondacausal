@@ -1,0 +1,79 @@
+\documentclass{article}
+%\VignetteIndexEntry{Causal Wave (OC-SAR) event studies: a complete example}
+%\VignetteEngine{utils::Sweave}
+%\VignetteEncoding{UTF-8}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\title{Causal Wave (OC-SAR) event studies with \texttt{ondacausal}}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\SweaveOpts{keep.source=TRUE}
+<<echo=FALSE>>=
+options(width = 90)
+@
+
+The OC-SAR is a dynamic space-time spatial Durbin panel whose impulse response is the event study,
+\[ y_t = \rho W y_t + \tau y_{t-1} + \eta W y_{t-1} + \sum_{g,k} (\delta_{g,k} D_{g,k,t} + \gamma_{g,k} W D_{g,k,t}) + \text{leads} + \mu + \alpha_t + \varepsilon_t , \]
+identified under spatially filtered parallel trends (SFPT). This vignette runs the full workflow on the
+simulated panel shipped with the package, whose true effects are known.
+
+\section*{1. Data and weights}
+<<>>=
+library(ondacausal)
+data(ocsar_example)
+str(ocsar_example$data)
+table(ocsar_example$cohort)
+@
+The weights come either from a symmetric adjacency (\texttt{ocsar\_weights}) or from coordinates
+(\texttt{ocsar\_weights\_coords}: $k$ nearest neighbours, distance band or exponential decay).
+
+\section*{2. Estimation}
+<<>>=
+fit <- ocsar(ocsar_example$data, id = "id", time = "time", y = "y", cohort = "cohort",
+             weights = ocsar_example$weights, k = -4:6, B = 49,
+             sensitivity = seq(-0.3, 0.3, by = 0.05))
+fit
+@
+The truth, from the simulation:
+<<>>=
+g <- ocsar_example$cohort; tr <- is.finite(g)
+TT <- ncol(ocsar_example$Delta)
+round(sapply(0:6, function(k) { u <- which(tr & g + k <= TT); mean(ocsar_example$Delta[cbind(u, g[u] + k)]) }), 3)
+@
+
+\section*{3. Placebo test and sensitivity to differential trends}
+The joint test of the leads uses the bootstrap covariance and a Hotelling $T^2$ critical value
+(\texttt{fit\$placebo}). Because no pre-trend test detects arbitrarily small violations, report also how
+the average effect moves with a differential linear trend $\lambda$ of the treated:
+<<>>=
+ocsar_sensitivity(fit, "ATT")
+@
+
+\section*{4. Long event windows: parametric tail}
+<<>>=
+tail3 <- ocsar(ocsar_example$data, "id", "time", "y", "cohort", ocsar_example$weights,
+               k = -4:6, B = 49, pool_after = 3)
+ocsar_lr_test(tail3, fit)
+@
+
+\section*{5. Choice of W}
+<<>>=
+xy <- ocsar_example$coords
+fits <- list(queen = fit,
+  knn4  = ocsar(ocsar_example$data, "id", "time", "y", "cohort",
+                ocsar_weights_coords(xy, "knn", k = 4, longlat = FALSE), k = -4:6, B = 19),
+  decay = ocsar(ocsar_example$data, "id", "time", "y", "cohort",
+                ocsar_weights_coords(xy, "decay", d = 2, h = 1, longlat = FALSE), k = -4:6, B = 19))
+ocsar_select_w(fits)
+ocsar_average(fits)$average
+@
+The likelihood ranks matrices on the same data; it does not validate the propagation structure. Report
+also matrices fixed before estimation by geographic or economic criteria, and the Akaike average.
+
+\section*{6. Causal map}
+<<>>=
+head(ocsar_map(fit, 12))
+@
+\end{document}

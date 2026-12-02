@@ -1,0 +1,29 @@
+Package: ondacausal
+Type: Package
+Title: Causal Wave Event Studies with Spatial Spillovers
+Version: 0.3.1
+Authors@R: person("Ikaro Roberto Machado de", "Oliveira", role = c("aut", "cre", "cph"),
+    email = "ikaro.oliveira@edu.ufes.br")
+Description: Estimates the Causal Wave model (OC-SAR, from the Portuguese 'Onda Causal'),
+    a dynamic space-time spatial Durbin panel whose impulse response is the event study
+    (Oliveira, 2026) <doi:10.2139/ssrn.7738059>. Direct effects on
+    treated units and spillovers on untreated neighbours are identified under spatially
+    filtered parallel trends. Estimation is by quasi-maximum likelihood concentrated
+    in rho with two-way fixed effects, Nickell-bias correction and inference by a parametric
+    bootstrap with spatially clustered wild (Rademacher) residuals. Returns event-study
+    estimates (direct effects and ring spillovers), a joint Hotelling test of the placebo
+    leads, unit-by-period causal effect maps and their bootstrap replications, sensitivity
+    analysis to differential trends, a trend-robust variant, a parametric tail for long
+    event windows, regional surface and region-by-period controls against non-causal
+    regional shocks, and likelihood selection and Akaike averaging across spatial weight
+    matrices.
+URL: https://github.com/ikaroberto/ondacausal
+BugReports: https://github.com/ikaroberto/ondacausal/issues
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Depends: R (>= 4.1)
+Imports: Matrix, methods, stats
+Suggests: spdep, ggplot2, testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.0

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below and the package."
+title: "ondacausal: Causal Wave Event Studies with Spatial Spillovers"
+version: 0.3.1
+date-released: 2026-11-27
+license: MIT
+repository-code: "https://github.com/ikaroberto/ondacausal"
+authors:
+  - family-names: "Oliveira"
+    given-names: "Ikaro Roberto Machado de"
+    affiliation: "Federal University of Espírito Santo (UFES), Graduate Program in Economics"
+keywords:
+  - spatial econometrics
+  - difference-in-differences
+  - event study
+  - spillovers
+  - R
+preferred-citation:
+  type: article
+  title: "The Causal Wave Model: Event Studies under Spatially Filtered Parallel Trends"
+  authors:
+    - family-names: "Oliveira"
+      given-names: "Ikaro Roberto Machado de"
+  year: 2026
+  journal: "SSRN Working Paper"
+  doi: 10.2139/ssrn.7738059
+  url: "https://ssrn.com/abstract=7738059"

@@ -1,0 +1,21 @@
+bibentry(
+  bibtype  = "Unpublished",
+  title    = "The Causal Wave Model: Event Studies under Spatially Filtered Parallel Trends",
+  author   = person("Ikaro Roberto Machado de", "Oliveira"),
+  year     = "2026",
+  note     = "SSRN working paper, Abstract ID 7738059",
+  doi      = "10.2139/ssrn.7738059",
+  textVersion = paste(
+    "Oliveira, I. R. M. de (2026).",
+    "The Causal Wave Model: Event Studies under Spatially Filtered Parallel Trends.",
+    "SSRN working paper, Abstract ID 7738059. https://doi.org/10.2139/ssrn.7738059"
+  )
+)
+
+bibentry(
+  bibtype = "Manual",
+  title   = "ondacausal: Causal Wave Event Studies with Spatial Spillovers",
+  author  = person("Ikaro Roberto Machado de", "Oliveira"),
+  year    = "2026",
+  note    = "R package version 0.3.1"
+)
